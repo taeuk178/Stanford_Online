@@ -10,7 +10,8 @@ CS336/
 ├── pyproject.toml                 # 전 강의 공용 uv 환경 (PyTorch MPS, einops, jaxtyping 등)
 ├── uv.lock
 ├── 02_PyTorch/                    # 2강(PyTorch & Resource Accounting) Mac(MPS) 실습
-│   └── lecture_02_mac.py
+│   ├── lecture_02_mac.py          # 2강 전체 핵심 데모 (참고용)
+│   └── practice_flow.py           # 7단계 직접 구현 실습 워크북 (TODO + 검증)
 ├── lectures/                      # 공식 1~17강 전체 저장소 (.gitignore 처리)
 └── assignments/                   # 과제 1~5 모음
     └── assignment1-basics/        # 과제 1 공식 스타터 코드 (.gitignore 처리)
