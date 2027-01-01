@@ -111,7 +111,7 @@ def section(title: str) -> None:
 def tensor_memory_bytes(x: torch.Tensor) -> int:
     """텐서 x가 차지하는 메모리(bytes)를 반환하세요."""
     # TODO: x.numel()과 x.element_size()를 사용해 구현하세요.
-    raise NotImplementedError("Step 1: tensor_memory_bytes()를 구현하세요.")
+    return x.numel() * x.element_size()
 
 
 def step_1_precision_and_memory(device: torch.device) -> None:
@@ -123,14 +123,21 @@ def step_1_precision_and_memory(device: torch.device) -> None:
 
     # 2) fp16 언더플로우 vs bf16 유지 확인
     # TODO: 1e-8 값을 fp16과 bf16 텐서로 각각 만들고 결과를 출력/검증하세요.
-    #   val_fp16 = torch.tensor([1e-8], dtype=torch.float16)
-    #   val_bf16 = torch.tensor([1e-8], dtype=torch.bfloat16)
-    #   assert val_fp16.item() == 0.0
-    #   assert val_bf16.item() != 0.0
+    val_fp16 = torch.tensor([1e-8], dtype=torch.float16)
+    val_bf16 = torch.tensor([1e-8], dtype=torch.bfloat16)
+    # print(val_fp16.item())
+    # print(val_bf16.item())
+    assert val_fp16.item() == 0.0
+    assert val_bf16.item() != 0.0
 
     # 3) Mixed Precision autocast 확인
     # TODO: torch.amp.autocast(device.type, dtype=torch.bfloat16) 블록 안에서
     #       (256, 256) 행렬곱을 실행하고 출력 dtype이 torch.bfloat16인지 확인하세요.
+    with torch.amp.autocast(device.type, dtype=torch.bfloat16):
+        x = torch.randn(256, 256, device=device)
+        y = torch.randn(256, 256, device=device)
+        z = x @ y
+    assert z.dtype == torch.bfloat16
 
     print("Step 1 완료!")
 
@@ -361,7 +368,6 @@ def main() -> None:
             fn(device)
         except NotImplementedError as exc:
             print(f"\n[미구현 Step {num}] {exc}")
-
 
 if __name__ == "__main__":
     main()
