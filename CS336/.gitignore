@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+var/
+.pytest_cache/
+
+# Upstream cloned repos (re-clone via README instructions)
+lectures/
+assignments/assignment1-basics/

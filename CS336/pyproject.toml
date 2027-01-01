@@ -1,0 +1,15 @@
+[project]
+name = "cs336"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "edtrace>=0.1.25",
+    "einops>=0.8.2",
+    "ipykernel>=7.4.0",
+    "jaxtyping>=0.3.11",
+    "mmh3>=5.3.2",
+    "numpy>=2.6.0",
+    "pytest>=9.2.0",
+    "tiktoken>=0.14.0",
+    "torch>=2.16.0",
+]
